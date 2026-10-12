@@ -1,0 +1,38 @@
+cabal-version:      3.0
+name:               calc
+version:            0.1.0.0
+build-type:         Simple
+
+-- Settings used by all three components below (via `import: shared`).
+common shared
+    default-language: GHC2021
+    ghc-options:      -Wall
+    build-depends:    base >=4.18 && <5
+
+-- The geometry code in src/, used by the program and the tests.
+library
+    import:           shared
+    hs-source-dirs:   src
+    exposed-modules:
+        Geometry.Triangle
+        Geometry.Vec2
+
+-- The program in app/: run it with `cabal run`.
+executable calc
+    import:           shared
+    hs-source-dirs:   app
+    main-is:          Main.hs
+    build-depends:    calc
+
+-- The tests in test/: run them with `cabal test`.
+test-suite calc-test
+    import:           shared
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Spec.hs
+    other-modules:
+        Geometry.TriangleSpec
+        Geometry.Vec2Spec
+    build-depends:
+        calc,
+        hspec >=2.11 && <3
