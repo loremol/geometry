@@ -4,6 +4,7 @@ module Geometry.Vec2 (
     distanceVec2Vec2,
     vec2MinusVec2,
     vec2Length,
+    squareFloat
 ) where
 
 data Vec2 = Vec2 {

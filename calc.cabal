@@ -16,6 +16,8 @@ library
     exposed-modules:
         Geometry.Triangle
         Geometry.Vec2
+        Geometry.Area
+        Geometry.Square
 
 -- The program in app/: run it with `cabal run`.
 executable calc
@@ -31,6 +33,7 @@ test-suite calc-test
     hs-source-dirs:   test
     main-is:          Spec.hs
     other-modules:
+        Geometry.AreaSpec
         Geometry.TriangleSpec
         Geometry.Vec2Spec
     build-depends:

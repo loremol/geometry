@@ -1,5 +1,6 @@
 module Main (main) where
 
+import qualified Geometry.AreaSpec
 import qualified Geometry.TriangleSpec
 import qualified Geometry.Vec2Spec
 import Test.Hspec
@@ -10,3 +11,4 @@ main :: IO ()
 main = hspec $ do
     describe "Geometry.Vec2" Geometry.Vec2Spec.spec
     describe "Geometry.Triangle" Geometry.TriangleSpec.spec
+    describe "Geometry.Area" Geometry.AreaSpec.spec
