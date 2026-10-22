@@ -1,6 +1,6 @@
-module Geometry.TriangleSpec (spec) where
+module Geometry.HeronSpec (spec) where
 
-import Geometry.Triangle
+import Geometry.Heron
 import Geometry.Vec2 (Vec2 (..))
 import Test.Hspec
 
@@ -10,10 +10,6 @@ spec = do
         it "measures the sides of a 3-4-5 triangle" $
             lati (Triangle (Vec2 0 0) (Vec2 3 0) (Vec2 0 4))
                 `shouldBe` TriangleSides {ab = 3, bc = 5, ac = 4}
-
-    describe "semiperimetro" $ do
-        it "is half the perimeter of a 3-4-5 triangle" $
-            semiperimetro (Triangle (Vec2 0 0) (Vec2 3 0) (Vec2 0 4)) `shouldBe` 6
 
     describe "area" $ do
         it "right triangle 1x1" $

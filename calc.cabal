@@ -14,17 +14,18 @@ library
     import:           shared
     hs-source-dirs:   src
     exposed-modules:
-        Geometry.Triangle
+        Geometry.Heron
         Geometry.Vec2
         Geometry.Area
-        Geometry.Square
 
--- The program in app/: run it with `cabal run`.
+-- The program in app/, a benchmark of the area functions: run it with `cabal run`.
 executable calc
     import:           shared
     hs-source-dirs:   app
     main-is:          Main.hs
-    build-depends:    calc
+    build-depends:
+        calc,
+        tasty-bench >=0.5 && <0.6
 
 -- The tests in test/: run them with `cabal test`.
 test-suite calc-test
@@ -34,7 +35,7 @@ test-suite calc-test
     main-is:          Spec.hs
     other-modules:
         Geometry.AreaSpec
-        Geometry.TriangleSpec
+        Geometry.HeronSpec
         Geometry.Vec2Spec
     build-depends:
         calc,
