@@ -1,13 +1,21 @@
+-- | Reads a polygon from the command line and prints its area.
+--
+-- The only argument is a list of points, written the way 'read' expects it:
+--
+-- > cabal run calc -- "[Vec2 {vec2X = 0, vec2Y = 0}, Vec2 {vec2X = 3, vec2Y = 0}, Vec2 {vec2X = 0, vec2Y = 4}]"
 module Main (main) where
 
-import Geometry.Square (Square (..), areaS)
-import Geometry.Triangle (Triangle (..), area, lati)
-import Geometry.Vec2 (Vec2 (..))
+import Geometry.Area (shoelace)
+import Geometry.Vec2 (Vec2)
+import System.Environment (getArgs)
+import System.Exit (die)
+import Text.Read (readMaybe)
 
 main :: IO ()
 main = do
-    let triangle = Triangle (Vec2 0 0) (Vec2 1 0) (Vec2 0 1)
-    print $ lati triangle
-    print (area triangle)
-    let square = Square (Vec2 0 0) (Vec2 1 0) (Vec2 0 1) (Vec2 1 1)
-    print (areaS square)
+    args <- getArgs
+    case args of
+        [input] -> case readMaybe input :: Maybe [Vec2] of
+            Just points -> print (shoelace points)
+            Nothing -> die ("not a list of Vec2: " ++ input)
+        _ -> die "usage: calc \"[Vec2 {vec2X = 0, vec2Y = 0}, ...]\""
