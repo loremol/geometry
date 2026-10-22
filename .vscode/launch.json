@@ -2,8 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      // Debugs the program in app/Main.hs: breakpoints, stepping, variables.
-      "name": "Debug Calculator (Haskell Debugger)",
+      "name": "Debug",
       "type": "haskell-debugger",
       "request": "launch",
       "projectRoot": "${workspaceFolder}",
@@ -13,8 +12,7 @@
       "extraGhcArgs": []
     },
     {
-      // Debugs the tests in test/Spec.hs, the same ones `cabal test` runs.
-      "name": "Debug tests (Haskell Debugger)",
+      "name": "Debug tests",
       "type": "haskell-debugger",
       "request": "launch",
       "projectRoot": "${workspaceFolder}",
